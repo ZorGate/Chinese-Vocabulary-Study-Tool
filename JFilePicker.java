@@ -15,7 +15,7 @@ public class JFilePicker extends JPanel {
     private JLabel label;
     private JTextField textField;
     private JButton button;
-     
+
     private JFileChooser fileChooser;
      
     private int mode;
@@ -26,7 +26,8 @@ public class JFilePicker extends JPanel {
         this.textFieldLabel = textFieldLabel;
         this.buttonLabel = buttonLabel;
          
-        fileChooser = new JFileChooser();
+        String userhome = System.getProperty("user.home"); 
+        fileChooser = new JFileChooser(userhome + "\\downloads");
          
         setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
  
