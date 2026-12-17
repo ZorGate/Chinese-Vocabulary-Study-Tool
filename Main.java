@@ -24,7 +24,7 @@ public class Main{
 
         //confirm selection of the filepicker
         JButton confirm = new JButton("confirm");
-        JLabel text = new JLabel("");
+        JLabel cText = new JLabel("");
 
         //ui buttons for the actual flashcards
         JButton flipButton = new JButton("flip");
@@ -41,11 +41,23 @@ public class Main{
         pickerPanel.add(filePicker);
         pickerPanel.add(confirm);
 
+        //the panel for the file selection thingy
+        JPanel selectionPanel = new JPanel();
+        selectionPanel.setLayout(new GridBagLayout());
+        GridBagConstraints selectionC = new GridBagConstraints();
+        selectionC.insets = new Insets(5, 5, 5, 5);
+        selectionC.gridy = 0;
+        selectionPanel.add(pickerPanel,selectionC);
+        selectionC.gridy = 1;
+        pickerPanel.add(cText,selectionC);
+
+        //the panel for the actual studying
         JPanel qzPanel = new JPanel();
         qzPanel.setLayout(new GridBagLayout());
         GridBagConstraints qzC = new GridBagConstraints();
 
 
+        //add the other panels to mainpanel
         mainPanel.add(pickerPanel);
         //mainPanel.add(confirmFile);
         mainPanel.add(qzPanel);
@@ -61,8 +73,9 @@ public class Main{
             filePath = filePicker.getSelectedFilePath();
             if (filePath.substring(filePath.length()-4).contains(".csv")) {
                 parseCsv(filePath);
+                cText.setText(filePath);
             } else {
-                text.setText("that's not a csv!");
+                cText.setText("that's not a csv!");
             };
         });
     }
